@@ -117,7 +117,14 @@ class TransactionController extends Controller
             'transaction_date' => ['required', 'date'],
             'description' => ['required', 'string', 'max:255'],
             'notes' => ['nullable', 'string'],
+            'receipt' => ['nullable', 'image', 'max:5120'],
         ]);
+
+        if ($request->hasFile('receipt')) {
+            $validated['receipt_path'] = $request->file('receipt')->store('receipts', 'public');
+        }
+
+        unset($validated['receipt']);
 
         $request->user()->transactions()->create($validated);
 

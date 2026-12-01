@@ -10,6 +10,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
 // Rute Landing Page (Bebas dari dependensi database untuk tahap awal)
@@ -65,6 +66,10 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     // Rute Laporan & Analitik Keuangan
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
+
+    // Rute Perencanaan Wishlist & Target Impian
+    Route::resource('wishlists', WishlistController::class)->except(['show', 'create', 'edit']);
+    Route::patch('wishlists/{wishlist}/saving', [WishlistController::class, 'addSaving'])->name('wishlists.add-saving');
 
     // Rute Asisten Keuangan AI (Chatbot)
     Route::post('chatbot/chat', [ChatbotController::class, 'chat'])
