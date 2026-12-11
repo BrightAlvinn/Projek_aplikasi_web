@@ -80,7 +80,7 @@ Setelah menjalankan `php artisan migrate --seed`, Anda dapat masuk ke Panel Admi
 
 -  Bright Alvindra Pradipta (Lead Developer & Repository Administrator) Inisialisasi Laravel, integrasi teknis, GitHub, dan workflow development.
 
--  Arifan Ismail ( 0 ).
+
 
 ## Security Vulnerabilities
 
