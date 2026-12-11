@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
   <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS">
   <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
 </p>
 
 
@@ -24,13 +24,14 @@
 - 🧮 **Simulasi & Kalkulator Keuangan:** Fitur kalkulator praktis untuk estimasi tabungan dan perencanaan anggaran.
 - 🌓 **Dark & Light Mode:** Tampilan nyaman di mata dengan dukungan tema gelap dan terang yang tersinkronisasi.
 - 🔐 **Autentikasi Aman:** Sistem akun untuk memastikan privasi data keuangan masing-masing pengguna.
+- 🛡️ **Login & Panel Admin:** Autentikasi berbasis peran (*role-based*) khusus admin untuk memantau dashboard & status layanan AI, mengelola pengguna (ubah status aktif, ubah role, hapus akun), serta mengatur master kategori default.
 - 📱 **Desain Responsif:** Tampilan optimal baik diakses melalui smartphone, tablet, maupun komputer.
 
 ## Technology used CATATUANG
 
 - **Backend:** [Laravel](https://laravel.com/) (PHP Framework)
 - **Frontend:** Blade Templating, [Tailwind CSS](https://tailwindcss.com/), JavaScript
-- **Database:** MySQL / SQLite / Supabase
+- **Database:** [Supabase](https://supabase.com/) (PostgreSQL) / SQLite
 - **Icons & Font:** Heroicons, Google Fonts (*Kantumruy Pro* & *Manrope*)
 
 ## How To Work
@@ -40,13 +41,34 @@ Pastikan komputer Anda sudah terinstal:
 - PHP >= 8.2
 - [Composer](https://getcomposer.org/)
 - [Node.js & NPM](https://nodejs.org/)
-- MySQL / XAMPP
+- Akun & database [Supabase](https://supabase.com/) (PostgreSQL)
 
 ### 2. Langkah Instalasi
 1. **Clone repository ini:**
    ```bash
    git clone https://github.com/BrightAlvinn/Projek_aplikasi_web
-   cd catatuang
+   cd Projek_aplikasi_web
+   ```
+2. **Instalasi dependensi & konfigurasi environment:**
+   ```bash
+   composer install
+   npm install
+   cp .env.example .env
+   php artisan key:generate
+   ```
+3. **Konfigurasi database Supabase di `.env`**, lalu jalankan migrasi dan seeder:
+   ```bash
+   php artisan migrate --seed
+   ```
+4. **Jalankan aplikasi:**
+   ```bash
+   composer run dev
+   ```
+
+### 3. Akun Login Admin Default
+Setelah menjalankan `php artisan migrate --seed`, Anda dapat masuk ke Panel Admin (`/admin/dashboard`) melalui halaman login menggunakan kredensial default berikut:
+- **Email:** `admin@catatuang.com`
+- **Password:** `password123`
 
 ## 👤 Team Developer
 
